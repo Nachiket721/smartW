@@ -59,13 +59,7 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
   <section id="wish">
     <div class="cat" data-mood="love"></div>
     <h1>Happy New Year 2027! 🎆</h1>
-    <div class="note">
-      <p>Dear S,</p>
-      <p>Even though we can't meet today, I always meant to end this 2026 with you and start the new year 2027 with you. Aaj aapan bhetu shakat nahi, pan majha mann tujhyajavalach aahe. And not only 2027, I want to spend all the coming New Years with youuu!!!!! Pratyek navin varshachi suruvaat tujhyasobat vhavi, hich majhi ichha aahe.</p>
-      <p>Ani hya varshi mala jast time pahijel tuzaaa! 🥺</p>
-      <p>You are officially booked with me, lifetime sathi. ❤️😄 HAPPY NEW YEAR !! ❤️❤️❤️</p>
-      <p>Yours truly,</p>
-    </div>
+    <div class="note"></div>
   </section>
   <section id="plain">
     <div class="cat" data-mood="party"></div>
@@ -133,7 +127,12 @@ function tick(){
   document.getElementById('sealtitle').textContent = left ? 'Sealed until midnight' : 'It’s time!';
   env.disabled = left > 0;
 }
-env.onclick = () => show('wish');
+const NOTE = 'PHA+RGVhciBTLDwvcD48cD5FdmVuIHRob3VnaCB3ZSBjYW4ndCBtZWV0IHRvZGF5LCBJIGFsd2F5cyBtZWFudCB0byBlbmQgdGhpcyAyMDI2IHdpdGggeW91IGFuZCBzdGFydCB0aGUgbmV3IHllYXIgMjAyNyB3aXRoIHlvdS4gQWFqIGFhcGFuIGJoZXR1IHNoYWthdCBuYWhpLCBwYW4gbWFqaGEgbWFubiB0dWpoeWFqYXZhbGFjaCBhYWhlLiBBbmQgbm90IG9ubHkgMjAyNywgSSB3YW50IHRvIHNwZW5kIGFsbCB0aGUgY29taW5nIE5ldyBZZWFycyB3aXRoIHlvdXV1ISEhISEgUHJhdHllayBuYXZpbiB2YXJzaGFjaGkgc3VydXZhYXQgdHVqaHlhc29iYXQgdmhhdmksIGhpY2ggbWFqaGkgaWNoaGEgYWFoZS48L3A+PHA+QW5pIGh5YSB2YXJzaGkgbWFsYSBqYXN0IHRpbWUgcGFoaWplbCB0dXphYWEhIPCfpbrinaTvuI8gRmFrdCB0aG9kYXNhIG5haGksIHRhciBraHVwIHNhYXJhIHRpbWUhIFR1amh5YXNoaSBib2xheWNoYSBhYWhlLCB0dWpoeWEgc29iYXQgaGFzYXljaGEgYWFoZSwgY2hvdHlhIGNob3R5YSBnb3NodGludmFyIGJoYW5kYXljaGEgYWFoZSBhbmkgbWFnIHN3YXRhaHVuY2ggdHVsYSBtYW52YXljaGFoaSBhYWhlLiDwn5it4p2k77iPPC9wPjxwPk1hbGEgbWFoaXQgbmFoaSBwdWRoY2hhIHByYXR5ZWsgZGl2YXMga2FzYSBhc2VsLCBwYW4gZWsgZ29zaHRhIG5ha2tpIG1haGl0IGFhaGUsIG1hbGEgdGUgc2FnbGUgZGl2YXMgdHVqaHlhIHNvYmF0IGV4cGVyaWVuY2Uga2FyYXljaGUgYWFoZXQuIEdvb2QgZGF5cyBhc28ga2l3YSBkaWZmaWN1bHQgZGF5cywgZXhjaXRlbWVudCBhc28ga2l3YSBzaWxlbmNlLCBtYWxhIHByYXR5ZWsgbW9tZW50IG1hZGhlIHR1IGhhdmkgYWFoZXMuPC9wPjxwPkthZGhpIGthZGhpIGZha3QgdHVqaHlhIHNvYmF0IHNoYW50IGJhc2F2YSwgdHVqaHlhIGdvc2h0aSBhaWthdnlhLCB0dSBoYXNhdGFuYSBiYWdoYXZhIGFuaSBtYW5hdCBla2FjaCB2aWNoYXIgeWF2YSBraSwgIkhvdyBsdWNreSBhbSBJIHRvIGhhdmUgdGhpcyBwZXJzb24gaW4gbXkgbGlmZSEiIOKdpO+4jzwvcD48cD5UdWxhIG1haGl0aXllLCBtYWxhIG1vdGh5YSBtb3RoeWEgcHJvbWlzZXMga2FyYXljaGUgbmFoaXlldC4gTWFsYSBmYWt0IGV2ZGhhY2gga2FyYXljaGF5IGtpIHJvamNoeWEgY2hvdHlhIGNob3R5YSBnb3NodGlubWFkaHVuIHR1bGEgZmVlbCBrYXJ1biBkeWF5Y2hheSBraSB5b3UncmUgc3BlY2lhbCwgeW91J3JlIGxvdmVkIGFuZCB5b3UgbWF0dGVyIHRvIG1lIG1vcmUgdGhhbiB3b3JkcyBjYW4gZXhwbGFpbi48L3A+PHA+QW5pIGhvLCB5YSB2YXJzaGkgYWFwYW4ga2h1cCBzYWFyeWEgbWVtb3JpZXMgYmFudmF5Y2h5YSBhYWhldC4gUmFuZG9tIHBsYW5zLCB1bmV4cGVjdGVkIG1lZXRpbmdzLCBsb25nIGNvbnZlcnNhdGlvbnMsIHNpbGx5IGZpZ2h0cywgZW5kbGVzcyBsYXVnaHRlciBhbmQgdGhvc2UgbGl0dGxlIG1vbWVudHMgdGhhdCB3ZSdsbCByZW1lbWJlciBldmVuIHllYXJzIGxhdGVyLjwvcD48cD5JIGRvbid0IGp1c3Qgd2FudCB5b3UgaW4gbXkgTmV3IFllYXIncyBwbGFucy4gSSB3YW50IHlvdSBpbiBteSBldmVyeWRheSBwbGFucywgbXkgbGl0dGxlIGNlbGVicmF0aW9ucywgbXkgcmFuZG9tIHRob3VnaHRzIGFuZCBhbGwgdGhlIGJlYXV0aWZ1bCBjaGFwdGVycyB0aGF0IGxpZmUgaGFzIHdhaXRpbmcgZm9yIHVzLjwvcD48cD5Zb3UgYXJlIG9mZmljaWFsbHkgYm9va2VkIHdpdGggbWUsIGxpZmV0aW1lIHNhdGhpLi4uISDwn5iC4p2k77iPPC9wPjxwPkJhcywgZWthY2ggd2lzaCBhYWhlLi4uIHB1ZGhjaHlhIHByYXR5ZWsgTmV3IFllYXIgbGEgYWFwYW4gZWttZWthbmNoeWEgc29iYXQgYXNhdmEsIGVrbWVrYW5jaGUgaGFhdGggaGFhdGF0IGdoZXVuLCBhbmkgbWFnIOCkruCkvuCkl+CkmuCljeCkr+CkviDgpLXgpLDgpY3gpLfgpL7gpKrgpYfgpJXgpY3gpLfgpL4g4KSF4KSc4KWC4KSoIOCknOCkvuCkuOCljeCkpCDgpKrgpY3gpLDgpYfgpK7gpL7gpKjgpYcg4KSP4KSV4KSu4KWH4KSV4KS+4KSC4KSV4KSh4KWHIOCkrOCkmOCkvuCkteCkgi4g8J+lueKdpO+4jzwvcD48cD5UaGFuayB5b3UgZm9yIGJlaW5nIHlvdSwgZm9yIGV4aXN0aW5nIGluIG15IGxpdHRsZSB3b3JsZCBhbmQgZm9yIG1ha2luZyBpdCBzbyBtdWNoIG1vcmUgYmVhdXRpZnVsLjwvcD48cD5IQVBQWSBORVcgWUVBUiwgTVkgRkFWT1VSSVRFIFBFUlNPTiEhISDinaTvuI/inaTvuI/inaTvuI88L3A+PHA+SGVyZSdzIHRvIHVzLCB0byBtb3JlIHRpbWUgdG9nZXRoZXIsIGNvdW50bGVzcyBtZW1vcmllcywgZW5kbGVzcyBsb3ZlIGFuZCBhIGxpZmV0aW1lIG9mIE5ldyBZZWFyJ3MgY2VsZWJyYXRpb25zLjwvcD48cD5Zb3VycyB0cnVseSw8L3A+PHA+WW91ciBwZXJtYW5lbnRseSBib29rZWQgcGVyc29uLiDinaTvuI/wn5iEPC9wPg==';
+env.onclick = () => {
+  const box = document.querySelector('.note');
+  if (box) box.innerHTML = new TextDecoder().decode(Uint8Array.from(atob(NOTE), ch => ch.charCodeAt(0)));
+  show('wish');
+};
 tick(); setInterval(tick, 500);
 show('ask'); draw();
 setInterval(() => { if (expired()) show('plain'); }, 1000);
