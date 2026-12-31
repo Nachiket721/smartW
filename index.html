@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Something for you</title>
+<meta name="claude:search" content="A small New Year greeting page. The visitor answers a playful question, taps through to a surprise, and reads a new year wish on a night sky with fireworks.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1d1640;--ink:#fff6e9;--gold:#ffc857;--rose:#ff7aa2;--note:#fff6e9;--noteink:#2a2150;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+section{display:none;max-width:30rem;width:100%}
+section.on{display:block}
+h1{font-family:Fraunces,Georgia,serif;font-size:clamp(2rem,8vw,3.2rem);line-height:1.15;margin-bottom:28px}
+#env{display:block;width:100%;max-width:320px;margin:0 auto 20px;padding:0;border:0;border-radius:12px;background:none;cursor:default}
+#env svg{display:block;width:100%}
+#env:enabled{cursor:pointer;animation:beat 1.2s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){#env:enabled{animation:none}}
+#count{font:700 2.4rem Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;color:var(--gold)}
+.cat svg{width:170px;max-width:60%;margin-bottom:12px}
+button{font:700 1.1rem Nunito,system-ui,sans-serif;border:2px solid var(--gold);border-radius:99px;padding:13px 30px;margin:6px;cursor:pointer;background:var(--gold);color:var(--noteink)}
+button.alt{background:transparent;color:var(--ink)}
+button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
+.note{background:var(--note);color:var(--noteink);border-radius:6px;padding:28px 22px;font:400 1.1rem/1.7 Fraunces,Georgia,serif;text-align:left;border-top:8px solid var(--rose)}
+.note p+p{margin-top:14px}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+  <section id="ask">
+    <div class="cat" data-mood="shy"></div>
+    <h1>I have made something for you. Do you want to see it?</h1>
+    <button data-go="gift">Yes</button>
+    <button class="alt" data-go="angry">No</button>
+  </section>
+  <section id="angry">
+    <div class="cat" data-mood="angry"></div>
+    <h1>How dare you click No!</h1>
+    <button data-go="ask">Okay, take me back</button>
+  </section>
+  <section id="gift">
+    <div class="cat" data-mood="excited"></div>
+    <h1>Good choice.</h1>
+    <button data-go="seal">Click here for your surprise</button>
+  </section>
+  <section id="seal">
+    <h1 id="sealtitle">Sealed until midnight</h1>
+    <button id="env" disabled aria-label="Sealed envelope">
+      <svg viewBox="0 0 240 160"><rect x="3" y="3" width="234" height="154" rx="10" fill="#ffd1dd" stroke="#ff7aa2" stroke-width="4"/><path d="M5 155L95 78M235 155L145 78" stroke="#ff7aa2" stroke-width="3"/><path d="M5 8L120 100L235 8" fill="#ffe4eb" stroke="#ff7aa2" stroke-width="4" stroke-linejoin="round"/><path d="M120 122C76 94 94 62 120 84C146 62 164 94 120 122Z" fill="#ff3d7f"/></svg>
+    </button>
+    <p id="count" aria-live="off"></p>
+  </section>
+  <section id="wish">
+    <div class="cat" data-mood="love"></div>
+    <h1>Happy New Year 2027! 🎆</h1>
+    <div class="note">
+      <p>Dear S,</p>
+      <p>Even though we can't meet today, I always meant to end this 2026 with you and start the new year 2027 with you. Aaj aapan bhetu shakat nahi, pan majha mann tujhyajavalach aahe. And not only 2027, I want to spend all the coming New Years with youuu!!!!! Pratyek navin varshachi suruvaat tujhyasobat vhavi, hich majhi ichha aahe.</p>
+      <p>Ani hya varshi mala jast time pahijel tuzaaa! 🥺</p>
+      <p>You are officially booked with me, lifetime sathi. ❤️😄 HAPPY NEW YEAR !! ❤️❤️❤️</p>
+      <p>Yours truly,</p>
+    </div>
+  </section>
+  <section id="plain">
+    <div class="cat" data-mood="party"></div>
+    <h1>Happy New Year 2027!</h1>
+    <p>Wishing you joy, health and lovely days all year.</p>
+  </section>
+</main>
+<script>
+// Surprise ends at 12:10 AM, 1 January 2027, India time
+const END = new Date('2027-01-01T00:10:00+05:30').getTime();
+const expired = () => Date.now() >= END;
+let current;
+function show(id){
+  if (expired()) {
+    id = 'plain';
+    const n = document.querySelector('#wish'); if (n) n.remove();
+  }
+  if (id === current) return;
+  current = id;
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id));
+  if (id === 'wish' || id === 'plain') party = true;
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+
+// Cartoon cats: one face shape, different expressions
+const line = d => `<path d="${d}" fill="none" stroke="#2a2150" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+const eye = cx => `<ellipse cx="${cx}" cy="105" rx="13" ry="16" fill="#2a2150"/><circle cx="${cx+4}" cy="99" r="5" fill="#fff"/><circle cx="${cx-4}" cy="112" r="2.5" fill="#fff"/>`;
+const heart = (px,py) => `<path transform="translate(${px} ${py})" d="M0 14C-22 0-14-18 0-7C14-18 22 0 0 14Z" fill="#ff4f81"/>`;
+const moods = {
+  shy: eye(70)+eye(130)+line('M90 138q10 8 20 0')+'<rect x="72" y="155" width="56" height="38" rx="4" fill="#ff7aa2"/><path d="M100 155v38M100 155c-30-25-25 5 0 0c30-25 25 5 0 0" stroke="#ffc857" stroke-width="6" fill="none"/>',
+  angry: line('M52 82l32 14M148 82l-32 14')+eye(70)+eye(130)+line('M86 148q14-16 28 0')+line('M162 40l8 14 8-14M162 70l8-14 8 14'),
+  excited: heart(70,103)+heart(130,103)+'<path d="M82 134q18 34 36 0Z" fill="#c2305a"/>',
+  love: line('M56 108q14-18 28 0M116 108q14-18 28 0')+line('M84 136q8 12 16 0q8 12 16 0')+heart(100,176)+heart(22,50)+heart(180,42),
+  party: line('M56 108q14-18 28 0M116 108q14-18 28 0')+'<path d="M84 134q16 28 32 0Z" fill="#c2305a"/><path d="M76 52L100 2l24 50Z" fill="#7ce0d3"/><circle cx="100" cy="6" r="8" fill="#ffc857"/>'
+};
+document.querySelectorAll('.cat').forEach(el => {
+  el.innerHTML = `<svg viewBox="0 0 200 200" role="img" aria-label="${el.dataset.mood} cat"><path d="M28 100L30 22L82 52Q100 48 118 52L170 22L172 100Q186 180 100 180Q14 180 28 100Z" fill="#fff1dc"/><path d="M40 42l4 34 26-18ZM160 42l-4 34-26-18Z" fill="#ffabc0"/><ellipse cx="52" cy="132" rx="14" ry="9" fill="#ffabc0"/><ellipse cx="148" cy="132" rx="14" ry="9" fill="#ffabc0"/><path d="M93 122h14l-7 8Z" fill="#ff7aa2"/>${line('M40 122L8 116M40 140L10 146M160 122l32-6M160 140l30 6')}${moods[el.dataset.mood]}</svg>`;
+});
+
+const c = document.getElementById('sky'), x = c.getContext('2d');
+let party = false, bits = [], t = 0;
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size(){ c.width = innerWidth; c.height = innerHeight; }
+size(); addEventListener('resize', size);
+function draw(){
+  x.clearRect(0,0,c.width,c.height);
+  if (party && !calm && t++ % 45 === 0) {
+    const px = Math.random()*c.width, py = Math.random()*c.height*.6;
+    const col = ['#ffc857','#ff7aa2','#7ce0d3','#fff6e9'][Math.random()*4|0];
+    for (let i=0;i<40;i++){ const a=i/40*Math.PI*2, v=1+Math.random()*2.5;
+      bits.push({x:px,y:py,dx:Math.cos(a)*v,dy:Math.sin(a)*v,l:70,col}); }
+  }
+  bits = bits.filter(p => p.l-- > 0);
+  bits.forEach(p => { p.x+=p.dx; p.y+=p.dy; p.dy+=.03; x.globalAlpha=p.l/70; x.fillStyle=p.col; x.fillRect(p.x,p.y,3,3); });
+  requestAnimationFrame(draw);
+}
+// Envelope unlocks at midnight, India time. Add #preview to the link to test early.
+const MIDNIGHT = new Date('2027-01-01T00:00:00+05:30').getTime();
+const env = document.getElementById('env');
+function tick(){
+  const left = location.hash === '#preview' ? 0 : Math.max(0, Math.ceil((MIDNIGHT - Date.now())/1000));
+  const two = n => String(n).padStart(2,'0');
+  document.getElementById('count').textContent = left ? `${two(left/3600|0)}:${two((left/60|0)%60)}:${two(left%60)}` : 'Tap the envelope 💌';
+  document.getElementById('sealtitle').textContent = left ? 'Sealed until midnight' : 'It’s time!';
+  env.disabled = left > 0;
+}
+env.onclick = () => show('wish');
+tick(); setInterval(tick, 500);
+show('ask'); draw();
+setInterval(() => { if (expired()) show('plain'); }, 1000);
+</script>
+</body>
+</html>
