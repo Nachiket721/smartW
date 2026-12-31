@@ -76,7 +76,8 @@ button:focus-visible{outline:3px solid var(--rose);outline-offset:3px}
 <script>
 // Surprise ends at 12:10 AM, 1 January 2027, India time
 const END = new Date('2027-01-01T00:10:00+05:30').getTime();
-const expired = () => Date.now() >= END;
+// Add #after to the link to preview the screen shown after 12:10 AM
+const expired = () => location.hash === '#after' || Date.now() >= END;
 let current;
 function show(id){
   if (expired()) {
